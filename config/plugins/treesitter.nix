@@ -3,9 +3,10 @@
     treesitter-context = {enable = false;};
     treesitter = {
       enable = true;
+      package = pkgs.vimPlugins.nvim-treesitter;
       nixvimInjections = true;
       nixGrammars = true;
-      folding = false;
+      folding.enable = false;
       grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
         nix
         bash
@@ -14,7 +15,6 @@
         python
         rust
         c
-        c_sharp
         cpp
         regex
         gitcommit
@@ -26,7 +26,6 @@
         toml
         yaml
         zig
-        elixir
         eex
         heex
       ];
