@@ -9,28 +9,7 @@
     cmp_luasnip = {enable = true;};
     cmp-cmdline = {enable = false;};
     nix.enable = true;
-    # existing plugins...
-    copilot-lua = {
-      enable = true;
-      package = pkgs.vimPlugins.copilot-lua;
-      autoLoad = false;
-      settings = {
-        suggestion = { enabled = false; };
-        panel = { enabled = false; };      # disable Copilot panel
-      };
-    };
 
-    copilot-cmp = {
-      enable = true;
-      package = pkgs.vimPlugins.copilot-cmp;
-      settings = {
-        no_tab_map = true;  # disable tab mapping
-        assume_mapped = true;  # assume tab is already mapped
-        tab_fallback = "";  # disable fallback to tab completion
-      };
-    };
-
-    # your existing cmp settings, now with copilot-cmp included
     cmp = {
       enable = true;
       autoEnableSources = true;
