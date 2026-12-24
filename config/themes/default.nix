@@ -1,6 +1,7 @@
 {
   imports = [
     ./catppuccin.nix
+    ./system-theme.nix
     # ./onedark.nix
     # ./base16-radium.nix
   ];

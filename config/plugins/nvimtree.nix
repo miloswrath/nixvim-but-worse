@@ -9,6 +9,18 @@
       };
     }
   ];
+  # nvim-tree only does this itself once the tree has been opened, otherwise the
+  # git icons lose their colours when the colorscheme is reapplied
+  autoCmd = [
+    {
+      event = "ColorScheme";
+      callback.__raw = ''
+        function()
+          require("nvim-tree.appearance").highlight()
+        end
+      '';
+    }
+  ];
   plugins = {
     nvim-tree = {
       enable = true;
