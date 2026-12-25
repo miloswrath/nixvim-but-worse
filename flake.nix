@@ -23,8 +23,13 @@
                 inherit system;
                 config.allowUnfree = true;
                 config.nvidia.acceptLicense = true;
-            };
-	   })
+              };
+
+              # wheel metadata is named "cmakelang", which fails nixpkgs' metadata check
+              cmake-format = prev.cmake-format.overrideAttrs {
+                dontCheckPythonMetadata = true;
+              };
+            })
           ];
         };
 
